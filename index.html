@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Users Table</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f4f4;
+    padding:30px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+    background:white;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#333;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+}
+
+.myRow{
+    background:#d4f5d4;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>User List</h2>
+
+<table>
+<thead>
+<tr>
+<th>Picture</th>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Company</th>
+<th>Address</th>
+<th>Country</th>
+<th>Zip</th>
+</tr>
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script>
+
+fetch("https://fake-json-api.mock.beeceptor.com/users")
+.then(response => response.json())
+.then(users => {
+
+    const table = document.getElementById("tableBody");
+
+    users.forEach(user => {
+
+        const row = `
+        <tr>
+            <td><img src="${user.photo}" width="120" height="120"></td>
+            <td>${user.id}</td>
+            <td>${user.name}</td>
+            <td>${user.email}</td>
+            <td>${user.company}</td>
+            <td>${user.address}</td>
+            <td>${user.country}</td>
+            <td>${user.zip}</td>
+        </tr>
+        `;
+
+        table.innerHTML += row;
+
+    });
+
+    
+
+    const myRow = `
+    <tr class="myRow">
+        <td><img src="profile.png"></td>
+        <td>11</td>
+        <td>Febb Kimberly Joy Edano</td>
+        <td>febbkimberlyjoy.edano@nmsc.edu.ph</td>
+        <td>Northwestern Mindanao State College of Science and Technology</td>
+        <td>Brgy. 4, Tangub City</td>
+        <td>Philippines</td>
+        <td>7214</td>
+    </tr>
+    `;
+
+    table.innerHTML += myRow;
+
+});
+
+</script>
+
+</body>
+</html>
